@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Sayang 💖</title>
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for beautiful modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Canvas Confetti Library for birthday blast effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Dynamic Heart Particles Background -->
+    <canvas id="particlesCanvas"></canvas>
+    <!-- Background Music Player Widget -->
+    <div class="music-player-widget" id="musicWidget">
+        <div class="music-info">
+            <span class="music-icon"><i class="fa-solid fa-compact-disc fa-spin"></i></span>
+            <span class="music-title">Beautiful Dream.mp3</span>
+        </div>
+        <button class="music-ctrl-btn" id="musicToggleBtn" aria-label="Play/Pause Music">
+            <i class="fa-solid fa-pause"></i>
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="audio/lagu_kita.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <!-- MAIN CONTAINER -->
+    <main class="app-container">
+        <!-- SECTION 1: COVER PAGE (GATE) -->
+        <section class="page-section active" id="coverPage">
+            <div class="glass-card envelope-container">
+                <div class="heart-pulse-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h1 class="romantic-title">Halo, Sayang... 💖</h1>
+                <p class="subtitle">Ada sebuah kejutan kecil yang disiapkan khusus untuk menyambut hari istimewamu.</p>
+                <div class="envelope-wrapper">
+                    <div class="envelope" id="openEnvelopeBtn">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                </div>
+                <button class="btn btn-glow" id="startBtn">
+                    Buka Surat Cinta <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+        <!-- SECTION 2: INTERACTIVE QUIZ & COUNTDOWN -->
+        <section class="page-section" id="quizPage">
+            <div class="glass-card text-center">
+                <h2 class="section-title">Eits, Tunggu Dulu! 🥺</h2>
+                <p class="quiz-question">Sebelum suratnya terbuka, aku mau tanya sesuatu hal penting...</p>
+                
+                <!-- Interactive Love Question -->
+                <div class="quiz-box">
+                    <p class="love-question">"Apakah kamu sayang sama aku?"</p>
+                    <div class="quiz-buttons">
+                        <button class="btn btn-primary" id="btnYes">Sayang Banget! 😍</button>
+                        <button class="btn btn-secondary" id="btnNo">Enggak 😜</button>
+                    </div>
+                </div>
+                <!-- Custom countdown container (starts hidden or visible depending on state) -->
+                               <div class="countdown-container" id="countdownBox">
+                    <p class="countdown-label">Menghitung mundur menuju hari spesialmu: <span id="targetDateStr"></span></p>
+                    <div class="countdown-timer">
+                        <div class="timer-segment">
+                            <span class="timer-num" id="cdDays">00</span>
+                            <span class="timer-lbl">Hari</span>
+                        </div>
+                        <div class="timer-segment">
+                            <span class="timer-num" id="cdHours">00</span>
+                            <span class="timer-lbl">Jam</span>
+                        </div>
+                        <div class="timer-segment">
+                            <span class="timer-num" id="cdMinutes">00</span>
+                            <span class="timer-lbl">Menit</span>
+                        </div>
+                        <div class="timer-segment">
+                            <span class="timer-num" id="cdSeconds">00</span>
+                            <span class="timer-lbl">Detik</span>
+                        </div>
+                    </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: THE MAIN WISH (SURAT CINTA & GALERI) -->
+        <!-- SECTION 3: THE MAIN WISH (SURAT CINTA & GALERI) -->
+        <section class="page-section" id="letterPage">
+            <div class="glass-card scrollable-card">
+                
+                <!-- 1. Menampilkan kembali judul surat cinta -->
+                <div class="letter-header">
+                    <span class="letter-date" id="currentDateStr">21 Mei 2026</span>
+                    <h2 class="romantic-cursive">Selamat Ulang Tahun, Sayangku! 🎂🎈</h2>
+                </div>
+                
+                <!-- 2. Menampilkan tempat mengetik surat otomatis -->
+                <div class="letter-body">
+                    <div id="typedText" class="typed-text"></div>
+                </div>
+
+                <!-- 3. Bagian Galeri Foto dengan Struktur yang Benar -->
+                <div class="gallery-section">
+                    <p class="gallery-title"><i class="fa-solid fa-images"></i> Beberapa Momen Indah Kita</p>
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="carouselTrack">
+                            
+                            <!-- Slide Foto 1 -->
+                            <div class="carousel-slide active">
+                                <div class="slide-card">
+                                    <div class="photo-placeholder romantic-gradient">
+                                        <!-- Foto Anda dimasukkan dengan aman di sini -->
+                                        <img src="img/foto_kita1.jpeg" alt="Foto 1">
+                                        <i class="fa-solid fa-heart fa-3x"></i>
+                                        <span class="photo-label">Hari Pertama Kita nontonnn ✨</span>
+                                    </div>
+                                    <p class="photo-desc">first time nontonnn</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Slide Foto 2 -->
+                            <div class="carousel-slide">
+                                <div class="slide-card">
+                                    <div class="photo-placeholder romantic-gradient-2">
+                                        <!-- Foto Anda dimasukkan dengan aman di sini -->
+                                        <img src="img/foto_kita2.jpeg" alt="Foto 2">
+                                        <i class="fa-solid fa-mug-hot fa-3x"></i>
+                                        <span class="photo-label">Tertawa Bersamamu ☕</span>
+                                    </div>
+                                    <p class="photo-desc">Setiap tawa bersamamu adalah favoritku.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Slide Foto 3 (Silakan sesuaikan nama file fotonya) -->
+                            <div class="carousel-slide">
+                                <div class="slide-card">
+                                    <div class="photo-placeholder romantic-gradient-3">
+                                        <img src="img/foto_kita3.jpeg" alt="Foto 3">
+                                        <i class="fa-solid fa-mountain-sun fa-3x"></i>
+                                        <span class="photo-label">Menatap Masa Depan 🌅</span>
+                                    </div>
+                                    <p class="photo-desc">Tumbuh bersama, melangkah bersama.</p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <!-- Tombol navigasi slide -->
+                        <div class="carousel-nav">
+                            <button class="carousel-btn prev" id="prevSlideBtn" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="carousel-btn next" id="nextSlideBtn" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        
+                        <!-- Titik navigasi slide -->
+                        <div class="carousel-dots" id="carouselDots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Surat -->
+                <div class="letter-footer">
+                    <p class="sign-off">Aku selalu bersyukur memilikimu di dalam hidupku.</p>
+                    <div class="love-signature">
+                        <p class="with-love">Dengan penuh cinta,</p>
+                        <p class="sender-name">Seseorang yang beruntung memilikimu 💖</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Ulangi -->
+                <div class="text-center" style="margin-top: 3rem;">
+                    <button class="btn btn-secondary btn-sm" id="replayBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Lihat Dari Awal
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
